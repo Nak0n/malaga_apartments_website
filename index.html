@@ -1,45 +1,856 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Apartamenty – Strona Testowa</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apartament El Faro / Mijas Costa – Costa del Sol</title>
   <style>
+    :root {
+      --bg-sand: #fbf8f1;
+      --bg-card: #ffffff;
+      --green-dark: #164236;
+      --green-main: #23644e;
+      --green-soft: #e6f1ec;
+      --sun-gold: #f4a226;
+      --sun-soft: #fff4df;
+      --text-main: #1f2925;
+      --text-muted: #55625c;
+      --border: #e3e8e4;
+      --shadow: 0 10px 30px rgba(22, 66, 54, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f8f9fa;
-      color: #212529;
+      background: var(--bg-sand);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* Nawigacja */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 248, 241, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
       display: flex;
-      justify-content: center;
       align-items: center;
-      min-height: 100vh;
-      text-align: center;
+      justify-content: space-between;
+      gap: 12px;
+      overflow-x: auto;
     }
-    .card {
-      background: #ffffff;
-      padding: 40px 30px;
+
+    .brand {
+      font-weight: 800;
+      color: var(--green-dark);
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 1rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 14px;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Baner powitalny */
+    .hero {
+      margin: 22px auto 0;
+      padding: 44px 24px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-main) 62%, #d98a1c 135%);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffe7b8;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 720px;
+      color: #f3f7f5;
+      font-size: 1.02rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--sun-gold);
+      color: #1a1a1a;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 12px 22px;
       border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-      max-width: 480px;
-      margin: 20px;
+      margin-bottom: 26px;
     }
-    h1 { margin-top: 0; font-size: 1.8rem; }
-    p { line-height: 1.6; color: #495057; }
-    .contact {
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid #e9ecef;
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.05rem;
+      color: #ffd57e;
+    }
+
+    .stat-box span {
+      font-size: 0.88rem;
+      color: #eef5f2;
+    }
+
+    section {
+      padding: 56px 0 12px;
+    }
+
+    .sec-head {
+      margin-bottom: 22px;
+    }
+
+    .sec-tag {
+      display: inline-block;
+      background: var(--sun-soft);
+      color: #9a5b00;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      max-width: 780px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    ul {
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    li strong {
+      color: var(--green-dark);
+    }
+
+    .amenities-strip {
+      margin-top: 18px;
+      background: var(--green-soft);
+      border: 1px solid #c6dfd4;
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      background: #fff;
+      color: var(--green-dark);
+      border: 1px solid #c6dfd4;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
       font-weight: 600;
     }
+
+    /* Galeria – miejsca na przyszłe zdjęcia */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .filter-btn.active {
+      background: var(--green-main);
+      color: #fff;
+      border-color: var(--green-main);
+    }
+
+    .photo-slot {
+      background: #fff;
+      border: 2px dashed #b8cec4;
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-placeholder {
+      height: 185px;
+      background: linear-gradient(135deg, #eef6f2 0%, #fff6e5 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--green-dark);
+    }
+
+    .photo-placeholder span {
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+    }
+
+    .photo-placeholder small {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .photo-meta {
+      padding: 14px 16px;
+      background: #fff;
+    }
+
+    .photo-meta strong {
+      display: block;
+      color: var(--green-dark);
+      font-size: 0.98rem;
+    }
+
+    .photo-meta small {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    /* Golf */
+    .golf-zone {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .golf-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px 20px;
+      padding-left: 18px;
+      margin-top: 10px;
+    }
+
+    .golf-list li {
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+    }
+
+    /* Kontakt i mapa */
+    .contact-box {
+      background: linear-gradient(135deg, var(--green-soft), var(--sun-soft));
+      border: 1px solid #ddd6c3;
+      border-radius: 22px;
+      padding: 28px 22px;
+      margin-bottom: 40px;
+    }
+
+    .contact-details {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .contact-item {
+      background: rgba(255, 255, 255, 0.88);
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(22, 66, 54, 0.12);
+    }
+
+    .map-placeholder {
+      margin-top: 18px;
+      background: #fff;
+      border: 2px dashed #9ab8aa;
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+      color: var(--green-dark);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px 36px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Apartamenty Słoneczne</h1>
-    <p>Strona testowa działa poprawnie na GitHub Pages.</p>
-    <div class="contact">Kontakt: kontakt@twojadomena.pl</div>
-  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#top">☀️ El Faro · Mijas Costa</a>
+      <nav>
+        <a href="#apartament">Apartament</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#okolica">Okolica</a>
+        <a href="#plaze">Plaże</a>
+        <a href="#golf">Golf</a>
+        <a href="#wycieczki">Wycieczki</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- 1. Sekcja powitalna -->
+    <section class="hero">
+      <span class="badge">Calle Almez 1 · El Faro / Mijas Costa · Andaluzja</span>
+      <h1>Twój słoneczny przystanek na Costa del Sol</h1>
+      <p>
+        Cześć! Jeśli tu trafiłeś, to znaczy, że rozważasz wypad do Hiszpanii. Zebrałem tutaj wszystkie informacje
+        o naszym apartamencie oraz gotowy przewodnik po okolicy – od najbliższych plaż, padla i golfa, po górskie
+        szlaki i najpiękniejsze miasta Andaluzji.
+      </p>
+      <a class="hero-cta" href="#kontakt">Zapytaj o termin</a>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <strong>105 m² · 3 sypialnie</strong>
+          <span>Komfortowo do 6 osób (lub 3 pary)</span>
+        </div>
+        <div class="stat-box">
+          <strong>500 m do plaży</strong>
+          <span>Spokojny spacer nad morze</span>
+        </div>
+        <div class="stat-box">
+          <strong>Padel + 4 rakiety</strong>
+          <span>Sprzęt na miejscu + kort na osiedlu</span>
+        </div>
+        <div class="stat-box">
+          <strong>29 klubów golfowych</strong>
+          <span>W promieniu 30 km</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. O apartamencie -->
+    <section id="apartament">
+      <div class="sec-head">
+        <span class="sec-tag">01 · O apartamencie</span>
+        <h2>Jak się tu mieszka?</h2>
+        <p class="lead">
+          Apartament o powierzchni 105 m² położony jest w spokojnej, zielonej dzielnicy El Faro / El Chaparral –
+          dokładnie pomiędzy klimatycznym La Cala de Mijas a tętniącą życiem Fuengirolą, zaledwie 500 metrów od
+          najbliższej plaży. Komfortowo pomieści 6 osób (rodzinę, znajomych, ekipę golfową lub 3 pary). W budynku
+          jest oczywiście winda, dzięki której wygodnie wjedziecie z garażu podziemnego z walizkami, wózkiem czy
+          sprzętem golfowym.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Przestronny salon i duży taras</h3>
+          <ul>
+            <li>Jasna, wygodna strefa dzienna połączona z wyjściem na duży taras z widokiem na ogród i częściowym widokiem na morze.</li>
+            <li>Idealne miejsce na poranną kawę, długie śniadania w słońcu i wieczorne tapas z lampką wina.</li>
+            <li>Klimatyzacja (chłodzenie latem, ogrzewanie w chłodniejsze zimowe wieczory) oraz szybkie Wi-Fi – bez problemu na workation.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>3 wygodne sypialnie i 2 łazienki</h3>
+          <ul>
+            <li><strong>Główna sypialnia (Master):</strong> duże podwójne łóżko, prywatna łazienka (en-suite) oraz duża garderoba.</li>
+            <li><strong>Druga sypialnia:</strong> duże podwójne łóżko oraz pojemna szafa wnękowa na ubrania i bagaże.</li>
+            <li><strong>Trzecia sypialnia (elastyczna):</strong> 2 łóżka pojedyncze, szafa wnękowa i TV. Łóżka można zsunąć i połączyć specjalnym topperem w jedno duże łóżko podwójne – wtedy 3 pary śpią równie komfortowo.</li>
+            <li><strong>Pełen komfort snu:</strong> we wszystkich sypialniach rolety sterowane automatycznie – całkowite zaciemnienie w nocy oraz ochrona przed nagrzewaniem w ciągu dnia.</li>
+            <li><strong>Druga łazienka:</strong> ogólnodostępna, tuż obok mniejszych sypialni.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Kuchnia i pełne zaplecze domowe</h3>
+          <ul>
+            <li>W pełni wyposażona kuchnia: płyta indukcyjna, piekarnik, mikrofalówka, zmywarka, duża lodówka z zamrażalnikiem oraz komplet akcesoriów do gotowania, smażenia i pieczenia – od szybkiego śniadania po kolację ze świeżych owoców morza z lokalnego targu.</li>
+            <li>Osobne pomieszczenie gospodarcze z pralką – wygoda przy dłuższym pobycie lub wyjeździe z dziećmi.</li>
+            <li>Na wyposażeniu również suszarka na ubrania, deska do prasowania, żelazko i domowe drobiazgi.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Sport i wygodne parkowanie</h3>
+          <ul>
+            <li><strong>Sprzęt do padla w apartamencie:</strong> 4 rakiety oraz piłki – wystarczy wyjść z mieszkania na osiedlowy kort.</li>
+            <li><strong>2 prywatne miejsca parkingowe</strong> w garażu podziemnym z bezpośrednim dostępem do windy – duży atut przy większej grupie lub dwóch wynajętych autach.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="amenities-strip">
+        <h3>Co czeka na terenie samego osiedla?</h3>
+        <div class="pills">
+          <span class="pill">🏊 2 baseny (duży całoroczny odkryty + bezpieczny brodzik dla dzieci)</span>
+          <span class="pill">🎾 Kort do padla</span>
+          <span class="pill">💪 Siłownia</span>
+          <span class="pill">🧸 Placyk zabaw dla dzieci</span>
+          <span class="pill">🏡 Pomieszczenie socjalne</span>
+          <span class="pill">🚗 Garaż podziemny (2 miejsca) i winda</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Galeria zdjęć (miejsca do uzupełnienia) -->
+    <section id="galeria">
+      <div class="sec-head">
+        <span class="sec-tag">02 · Galeria zdjęć</span>
+        <h2>Zajrzyj do środka</h2>
+        <p class="lead">
+          Wersja testowa z przygotowanymi slotami na zdjęcia. Docelowo możesz tu wstawić zdjęcia z podziałem na
+          kategorie i podglądem pełnoekranowym.
+        </p>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Wszystkie</button>
+        <button class="filter-btn" data-filter="salon">Salon i Taras</button>
+        <button class="filter-btn" data-filter="sypialnie">Sypialnie i Łazienki</button>
+        <button class="filter-btn" data-filter="kuchnia">Kuchnia</button>
+        <button class="filter-btn" data-filter="okolica">Osiedle i Okolica</button>
+      </div>
+
+      <div class="grid-3" id="galleryGrid">
+        <div class="photo-slot" data-cat="salon">
+          <div class="photo-placeholder">
+            <span>☀️</span>
+            <strong>Miejsce na zdjęcie: Salon i taras</strong>
+            <small>Wklej tu w przyszłości &lt;img src="..."&gt;</small>
+          </div>
+          <div class="photo-meta">
+            <strong>Salon z wyjściem na taras</strong>
+            <small>Widok na ogród i częściowo na morze</small>
+          </div>
+        </div>
+
+        <div class="photo-slot" data-cat="sypialnie">
+          <div class="photo-placeholder">
+            <span>🛏️</span>
+            <strong>Miejsce na zdjęcie: Sypialnie i łazienki</strong>
+            <small>Master en-suite, sypialnia 2 oraz pokój z topperem</small>
+          </div>
+          <div class="photo-meta">
+            <strong>Sypialnie (do 6 osób) i łazienki</strong>
+            <small>Automatyczne rolety zaciemniające</small>
+          </div>
+        </div>
+
+        <div class="photo-slot" data-cat="kuchnia">
+          <div class="photo-placeholder">
+            <span>🍋</span>
+            <strong>Miejsce na zdjęcie: Kuchnia</strong>
+            <small>Płyta indukcyjna, piekarnik, zmywarka, duża lodówka</small>
+          </div>
+          <div class="photo-meta">
+            <strong>Kuchnia i zaplecze z pralką</strong>
+            <small>Pełne wyposażenie na krótki i dłuższy pobyt</small>
+          </div>
+        </div>
+
+        <div class="photo-slot" data-cat="okolica">
+          <div class="photo-placeholder">
+            <span>🌴</span>
+            <strong>Miejsce na zdjęcie: Baseny i padel</strong>
+            <small>2 baseny, brodzik, kort do padla, siłownia, plac zabaw</small>
+          </div>
+          <div class="photo-meta">
+            <strong>Strefa rekreacji na osiedlu</strong>
+            <small>El Faro / El Chaparral · 500 m do plaży</small>
+          </div>
+        </div>
+
+        <div class="photo-slot" data-cat="okolica">
+          <div class="photo-placeholder">
+            <span>🏖️</span>
+            <strong>Miejsce na zdjęcie: Plaże i okolica</strong>
+            <small>Playa de El Charcón, Playa del Faro, La Cala</small>
+          </div>
+          <div class="photo-meta">
+            <strong>Wybrzeże Costa del Sol</strong>
+            <small>Pomiędzy La Cala de Mijas a Fuengirolą</small>
+          </div>
+        </div>
+
+        <div class="photo-slot" data-cat="okolica">
+          <div class="photo-placeholder">
+            <span>⛳</span>
+            <strong>Miejsce na zdjęcie: Golf i góry</strong>
+            <small>Pola golfowe i białe miasteczka Andaluzji</small>
+          </div>
+          <div class="photo-meta">
+            <strong>Costa del Golf i Andaluzja</strong>
+            <small>29 klubów golfowych w promieniu 30 km</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Lokalizacja, sklepy i miasteczka -->
+    <section id="okolica">
+      <div class="sec-head">
+        <span class="sec-tag">03 · Lokalizacja i miasteczka</span>
+        <h2>Wszystko pod ręką + dwa świetne miasteczka obok</h2>
+        <p class="lead">
+          W okolicy osiedla panuje cisza i spokój, ale po podstawowe zakupy albo na kolację wyskoczycie pieszo,
+          a w zaledwie kilka minut autem jesteście w La Cala de Mijas albo Fuengiroli.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Najbliżej osiedla i dojazd z lotniska</h3>
+          <ul>
+            <li><strong>Sklepik pod domem (ok. 250 m · 3 min pieszo):</strong> lokalny Open Market tuż przy ulicy C. Cedro – na poranne bułki, wodę i szybkie zakupy bez wsiadania w auto.</li>
+            <li><strong>Restauracje w zasięgu spaceru (od 300 m pieszo):</strong> Taberna Moonliite Lounge (300 m), indyjska Punjab Palace (450 m), Pizzería La Mamma / Chilly House (500 m) oraz słynna Restaurante El Faro (600 m) przy latarni morskiej ze świeżymi rybami i widokiem na morze.</li>
+            <li><strong>Dojazd z lotniska (ok. 30 km · 25 min autem):</strong> z lotniska w Maladze (AGP) autostradą A-7 (zjazd 1020 tuż przy osiedlu). Bez auta: kolejka podmiejska C1 do Fuengiroli, a stamtąd 9 min Uberem lub autobusem M-220 (przystanek Playa Marina 500 m od domu).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>La Cala de Mijas (ok. 4 km · 5 min autem)</h3>
+          <p class="lead" style="margin-bottom:10px;">
+            Dawna wioska rybacka, dziś jedno z najbardziej klimatycznych miasteczek na Costa del Sol:
+          </p>
+          <ul>
+            <li><strong>Zakupy:</strong> duży Carrefour (oraz mniejszy Carrefour Market w centrum), Aldi, Lidl i Mercadona (już od 3 km od apartamentu), apteki, piekarnie i małe lokalne butiki.</li>
+            <li><strong>Gastronomia:</strong> dziesiątki restauracji, kawiarni śniadaniowych, tapas barów i plażowych chiringuitos.</li>
+            <li><strong>Lokalny targ (Mercadillo):</strong> środy i soboty rano (9:00–14:00) – świeże owoce, oliwki, sery, przyprawy i hiszpańska ceramika.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <h3>Fuengirola i okolice (ok. 6 km · 9 min autem)</h3>
+        <p class="lead" style="margin-bottom:10px;">
+          Większe, tętniące życiem miasto nadmorskie z imponującą, 7-kilometrową promenadą i pełną ofertą przez cały rok:
+        </p>
+        <ul>
+          <li><strong>Centrum Handlowe Miramar (ok. 4 km · 6 min):</strong> ponad 200 sklepów, duży Carrefour, kino i gokarty na dachu.</li>
+          <li><strong>Decathlon (ok. 5 km · 7 min):</strong> duży sklep sportowy tuż obok parku handlowego przy Miramar – idealny po sprzęt plażowy, do snorkelingu, trekkingu, padla czy golfa.</li>
+          <li><strong>El Corte Inglés Costa Mijas (ok. 6 km · 8 min):</strong> słynny, nowo rozbudowany hiszpański dom towarowy (6 pięter, ponad 500 marek + supermarket Hipercor z delikatesami i gotowymi daniami).</li>
+          <li><strong>Jedzenie, rozrywka i targi:</strong> setki restauracji, port jachtowy, apteki, we wtorki jeden z największych targów ulicznych w Andaluzji, a w soboty pchli targ (rastro).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. Najbliższe plaże -->
+    <section id="plaze">
+      <div class="sec-head">
+        <span class="sec-tag">04 · Najbliższe plaże</span>
+        <h2>Morze i słońce</h2>
+        <p class="lead">
+          W najbliższym sąsiedztwie macie do wyboru zarówno kameralne, naturalne zatoczki, do których dojdziecie
+          spacerem, jak i szerokie plaże z pełną infrastrukturą.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <ul>
+            <li><strong>Playa de El Charcón (ok. 500 m pieszo):</strong> najbliższa, spokojna i piaszczysta plaża z bardzo czystą wodą i barem plażowym (wygodne dojście piesze przejściem pod A-7). Na jej zachodnim krańcu znajduje się także wydzielony odcinek nudystyczny Playamarina.</li>
+            <li><strong>Playa del Faro (ok. 800 m pieszo):</strong> malownicza, nieco bardziej dzika plaża u stóp latarni morskiej Faro de Calaburras – świetna na spokojny relaks, snorkeling przy skałkach i obiad w pobliskim Restaurante El Faro.</li>
+            <li><strong>Playa de El Chaparral (ok. 1,3 km · 3 min autem):</strong> długa, naturalna plaża o spokojnym klimacie, bez wielkich hoteli nad głową – idealna na poranny spacer i ucieczkę od letnich tłumów.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <ul>
+            <li><strong>Playa Piedras del Cura (ok. 1,6 km · 3 min autem):</strong> urokliwy odcinek wybrzeża w stronę Fuengiroli z charakterystycznymi skalnymi formacjami, popularny wśród spacerowiczów i wędkarzy.</li>
+            <li><strong>Playa El Ejido / del Castillo (ok. 2,5 km · 4 min autem):</strong> szeroka, piaszczysta plaża u stóp średniowiecznego zamku Sohail, z pełną infrastrukturą, wypożyczalnią leżaków i szaszłykami z sardynek (espetos) w chiringuitos.</li>
+            <li><strong>La Cala (Butibamba) i Senda Litoral (ok. 4 km · 5 min autem):</strong> szeroka plaża z Błękitną Flagą w sercu La Cala de Mijas oraz start drewnianej kładki Senda Litoral – ponad 6 km spaceru lub joggingu tuż nad falami.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Costa del Golf -->
+    <section id="golf">
+      <div class="sec-head">
+        <span class="sec-tag">05 · Costa del Golf</span>
+        <h2>29 klubów golfowych w promieniu 30 km</h2>
+        <p class="lead">
+          Mijas leży w samym sercu europejskiego raju dla golfistów. Z naszego garażu w kilka minut dojedziecie na
+          topowe pola, a w promieniu 30 km czeka łącznie ponad 30 osobnych pól golfowych.
+        </p>
+      </div>
+
+      <div class="golf-zone">
+        <h3>Mijas i okolice (9)</h3>
+        <ol class="golf-list">
+          <li><strong>Chaparral Golf Club</strong> (2 km · 4 min) – 18 dołków w lesie piniowym z widokiem na morze; układ 6×par 3, 6×par 4, 6×par 5.</li>
+          <li><strong>La Noria Golf &amp; Resort</strong> (5 km · 7 min) – 9 dołków, płaskie i bardzo przyjazne pole tuż przy La Cala de Mijas.</li>
+          <li><strong>Cerrado del Águila Golf</strong> (5 km · 8 min) – kompaktowe 9 dołków z ładnym widokiem na wybrzeże.</li>
+          <li><strong>Miraflores Golf Club</strong> (8 km · 10 min) – lubiane, techniczne pole 18-dołkowe w Riviera del Sol.</li>
+          <li><strong>Santana Golf &amp; Country Club</strong> (8 km · 12 min) – 18 dołków na terenie dawnej plantacji awokado, bardzo wysoko oceniane.</li>
+          <li><strong>Mijas Golf (Los Lagos &amp; Los Olivos)</strong> (9 km · 13 min) – dwa prestiżowe 18-dołkowe pola projektu Roberta Trenta Jonesa Sr.</li>
+          <li><strong>Calanova Golf Club</strong> (9 km · 13 min) – nowoczesne 18 dołków ze świetnym pro-shopem i panoramicznymi widokami.</li>
+          <li><strong>La Siesta Golf</strong> (10 km · 12 min) – 9 dołków (par 3) w Calahondzie – idealne do poćwiczenia krótkiej gry.</li>
+          <li><strong>La Cala Resort</strong> (12 km · 16 min) – jeden z największych kompleksów w Europie: 3 pola 18-dołkowe (America, Asia, Europa).</li>
+        </ol>
+      </div>
+
+      <div class="golf-zone">
+        <h3>Marbella Wschód (7)</h3>
+        <ol class="golf-list" start="10">
+          <li><strong>Cabopino Golf Marbella</strong> (12 km · 13 min) – 18 dołków z bajecznym widokiem na port Cabopino i morze.</li>
+          <li><strong>Santa María Golf Club Marbella</strong> (15 km · 15 min) – 18 dołków malowniczo wijących się między dwiema zielonymi dolinami.</li>
+          <li><strong>Greenlife Golf Marbella</strong> (17 km · 18 min) – spokojne 9 dołków (par 3) w Elviria Hills.</li>
+          <li><strong>El Soto Golf Club</strong> (19 km · 22 min) – kameralne, górskie 9 dołków (par 3) z widokiem na wybrzeże.</li>
+          <li><strong>Higuerón Marbella Golf Resort</strong> (19 km · 18 min) – dawniej Marbella Golf &amp; Country Club – 18 dołków projektu R. Trenta Jonesa Sr.</li>
+          <li><strong>Santa Clara Golf Marbella</strong> (20 km · 19 min) – 18 dołków z szerokimi fairwayami i słynnym „Santa Clara Corner”.</li>
+          <li><strong>Río Real Golf</strong> (22 km · 20 min) – kultowe 18-dołkowe pole z 1965 r. biegnące wzdłuż rzeki aż do samej plaży.</li>
+        </ol>
+      </div>
+
+      <div class="golf-zone">
+        <h3>Benalmádena, Góry i Malaga (8)</h3>
+        <ol class="golf-list" start="17">
+          <li><strong>Golf Torrequebrada</strong> (17 km · 18 min) – 18 dołków w Benalmádenie – klasyk wybrzeża między morzem a górami.</li>
+          <li><strong>Bil Bil Golf</strong> (18 km · 19 min) – 18 dołków typu Pitch &amp; Putt w Benalmádenie.</li>
+          <li><strong>Benalmádena Golf</strong> (19 km · 20 min) – 9 dołków Pitch &amp; Putt i rozbudowana szkoła golfa.</li>
+          <li><strong>Alhaurín Golf</strong> (20 km · 23 min) – 18 dołków projektu Seve Ballesterosa (+ 9 dołków par 3) ze spektakularnymi widokami.</li>
+          <li><strong>Miguel Ángel Jiménez Golf Academy</strong> (24 km · 22 min) – 9 dołków Pitch &amp; Putt i akademia słynnego hiszpańskiego golfisty.</li>
+          <li><strong>Lauro Golf</strong> (27 km · 28 min) – 27 dołków w otoczeniu czystej natury w Alhaurín de la Torre.</li>
+          <li><strong>Parador de Málaga Golf</strong> (28 km · 25 min) – 27 dołków (18 + 9) – najstarsze pole na Costa del Sol (1925 r.), tuż przy plaży.</li>
+          <li><strong>Real Guadalhorce Club de Golf</strong> (30 km · 26 min) – 27 dołków (18 + 9) przeprojektowanych przez Miguela Ángela Jiméneza.</li>
+        </ol>
+      </div>
+
+      <div class="golf-zone">
+        <h3>Dolina Golfa / Marbella Zachód (5)</h3>
+        <p class="lead" style="font-size:0.9rem;">Wszystkie w promieniu 30 km w linii prostej.</p>
+        <ol class="golf-list" start="25">
+          <li><strong>Aloha Golf Club</strong> (31 km · 26 min) – 18 dołków w sercu Doliny Golfa z bogatą tradycją turniejową.</li>
+          <li><strong>Real Club de Golf Las Brisas</strong> (32 km · 27 min) – 18 dołków, jeden z najbardziej ekskluzywnych klubów w Hiszpanii (klub członkowski).</li>
+          <li><strong>Magna Marbella Golf</strong> (33 km · 28 min) – 9 dołków, świetne na luźną popołudniową rundę w Nueva Andalucía.</li>
+          <li><strong>Los Naranjos Golf Club</strong> (34 km · 28 min) – 18 dołków uwielbianych przez graczy na każdym poziomie, ze świetnym domem klubowym.</li>
+          <li><strong>La Quinta Golf &amp; Country Club</strong> (35 km · 29 min) – 27 dołków (trzy 9-dołkowe pętle dające różne kombinacje gry).</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Przyroda, wycieczki i atrakcje dla rodzin -->
+    <section id="wycieczki">
+      <div class="sec-head">
+        <span class="sec-tag">06 · Wycieczki i atrakcje</span>
+        <h2>Przyroda, wycieczki i atrakcje dla rodzin</h2>
+        <p class="lead">
+          Andaluzja to nie tylko plaże – kilka kilometrów w głąb lądu zaczynają się spektakularne góry, rezerwaty,
+          jaskinie i bajkowe białe miasteczka.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Przyroda i aktywny wypoczynek</h3>
+          <ul>
+            <li><strong>Sporty wodne i jazda konna (od 800 m):</strong> snorkeling przy skałkach Playa del Faro, SUP, windsurfing, nurkowanie lub jazda konna w górskich stadninach.</li>
+            <li><strong>Wydmy Artola i port Cabopino (ok. 12 km · 12 min autem):</strong> chroniony rezerwat dzikich, piaszczystych wydm z drewnianymi pomostami i naturalną plażą.</li>
+            <li><strong>Góry Sierra de Mijas (ok. 14 km · 18 min autem):</strong> szlaki trekkingowe tuż za białym miasteczkiem; przy dobrej widoczności widać wybrzeże Afryki i Gibraltar.</li>
+            <li><strong>Caminito del Rey (Ścieżka Króla) (ok. 73 km · 70 min autem):</strong> kładki zawieszone na pionowych ścianach wąwozu – bilety warto kupić online z wyprzedzeniem.</li>
+            <li><strong>El Torcal de Antequera (ok. 85 km · 75 min autem):</strong> rezerwat UNESCO o księżycowym krajobrazie wapiennych formacji skalnych i dzikich koziorożców górskich.</li>
+            <li><strong>Jaskinie w Nerja (Cueva de Nerja) (ok. 94 km · 70 min autem):</strong> podziemne sale ze stalaktytami i stalagmitami (kolos 32 m); warto połączyć z Nerją (Balcón de Europa) i klifami Maro – w sezonie rezerwuj bilety online.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Najpiękniejsze miasta i wycieczki</h3>
+          <ul>
+            <li><strong>Mijas Pueblo (ok. 14 km · 18 min):</strong> białe andaluzyjskie miasteczko na zboczu góry, wąskie uliczki, niebieskie doniczki z kwiatami, tarasy widokowe i manufaktura czekolady.</li>
+            <li><strong>Marbella i Puerto Banús (ok. 25 km · 22 min):</strong> urokliwa starówka Marbelli (Casco Antiguo), a 8 km dalej port jachtowy Puerto Banús (33 km / 28 min).</li>
+            <li><strong>Malaga (ok. 37 km · 35 min):</strong> twierdza Alcazaba, zamek Gibralfaro, Muzeum Picassa, port Muelle Uno i bary tapas.</li>
+            <li><strong>Ronda (ok. 85 km · 80 min):</strong> miasto nad wąwozem El Tajo spięte monumentalnym mostem Puente Nuevo.</li>
+            <li><strong>Gibraltar (ok. 100 km · 70 min):</strong> dzikie makaki na Skale Gibraltarskiej i widok na Cieśninę (pamiętaj o dowodzie lub paszporcie).</li>
+            <li><strong>Granada i Alhambra (ok. 160 km · 110 min):</strong> całodniowa wyprawa do zespołu pałacowego Alhambra.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Jeśli wpadacie z dzieciakami</h3>
+          <ul>
+            <li><strong>Zamek Sohail (ok. 3 km · 5 min):</strong> twierdza nad rzeką i morzem z widokiem na wybrzeże; latem koncerty plenerowe i jarmarki.</li>
+            <li><strong>Bioparc Fuengirola (ok. 5 km · 8 min):</strong> kameralne zoo w stylu tropikalnej dżungli bez tradycyjnych klatek.</li>
+            <li><strong>AquaMijas (ok. 6 km · 9 min):</strong> lokalny park wodny ze zjeżdżalniami, basenem ze sztuczną falą i strefą dla maluchów (otwarty w sezonie letnim).</li>
+            <li><strong>Gran Parque de Mijas (Mijas Park) (ok. 7 km · 10 min):</strong> ogromny park rekreacyjny (270 tys. m², wstęp bezpłatny, duży parking), place zabaw, splash park, tyrolka, skatepark, boiska, jezioro oraz trasy na rower i hulajnogę. Latem najlepiej rano lub późnym popołudniem.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Mapa i kontakt -->
+    <section id="kontakt">
+      <div class="contact-box">
+        <span class="sec-tag">07 · Mapa i kontakt</span>
+        <h2>Masz ochotę na trochę hiszpańskiego słońca?</h2>
+        <p class="lead">
+          Planujesz urlop z rodziną, wyjazd na golfa i padla albo tydzień pracy zdalnej z widokiem na palmy?
+          Daj znać – sprawdzę wolne terminy, podpowiem najlepsze loty i wyślę listę ulubionych knajpek.
+        </p>
+
+        <div class="contact-details">
+          <div class="contact-item">
+            <strong>Telefon / WhatsApp</strong>
+            <div>[Twój numer]</div>
+          </div>
+          <div class="contact-item">
+            <strong>E-mail</strong>
+            <div>[Twój adres]</div>
+          </div>
+          <div class="contact-item">
+            <strong>Adres</strong>
+            <div>Calle Almez 1, 29649 El Faro / Mijas Costa</div>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          <strong>📍 Miejsce na interaktywną mapę Google</strong>
+          <p style="margin-top:6px; font-size:0.9rem; color:var(--text-muted);">
+            Calle Almez 1, 29649 El Faro / Mijas Costa – tutaj możesz wkleić kod <code>&lt;iframe&gt;</code> z Google Maps.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Apartament El Faro / Mijas Costa · Costa del Sol · Strona testowa
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const slots = document.querySelectorAll('.photo-slot');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        slots.forEach((slot) => {
+          if (filter === 'all' || slot.dataset.cat === filter) {
+            slot.classList.remove('hidden');
+          } else {
+            slot.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
 </body>
 </html>
