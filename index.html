@@ -98,6 +98,8 @@
       overflow: hidden;
       background: linear-gradient(135deg, #eef6f2 0%, #fff6e5 100%);
       border-bottom: 1px solid var(--border);
+      touch-action: pan-y;
+      user-select: none;
     }
 
     .banner-slide {
@@ -607,6 +609,8 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
+      touch-action: pan-y;
+      user-select: none;
     }
 
     .lightbox.hidden {
@@ -1277,6 +1281,50 @@
   </div>
 
   <script>
+    function attachHorizontalSwipe(element, { onPrev, onNext, onStart, onEnd }) {
+      let startX = null;
+      let startY = null;
+
+      element.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches.length !== 1) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          if (onStart) onStart();
+        },
+        { passive: true }
+      );
+
+      element.addEventListener(
+        'touchend',
+        (e) => {
+          if (startX === null || startY === null || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - startX;
+          const dy = e.changedTouches[0].clientY - startY;
+          startX = null;
+          startY = null;
+
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            if (dx < 0) onNext();
+            else onPrev();
+          }
+          if (onEnd) onEnd();
+        },
+        { passive: true }
+      );
+
+      element.addEventListener(
+        'touchcancel',
+        () => {
+          startX = null;
+          startY = null;
+          if (onEnd) onEnd();
+        },
+        { passive: true }
+      );
+    }
+
     // Górny baner: automatyczny pokaz slajdów (płynne przenikanie co data-interval ms)
     (function initTopBanner() {
       const banner = document.getElementById('top');
@@ -1420,6 +1468,19 @@
 
       banner.addEventListener('mouseenter', stopAutoplay);
       banner.addEventListener('mouseleave', startAutoplay);
+
+      attachHorizontalSwipe(banner, {
+        onPrev: () => {
+          if (loadedSlides.length > 1) goToSlide(currentSlide - 1);
+        },
+        onNext: () => {
+          if (loadedSlides.length > 1) goToSlide(currentSlide + 1);
+        },
+        onStart: () => {
+          if (loadedSlides.length > 1) stopAutoplay();
+        },
+        onEnd: startAutoplay
+      });
     })();
 
     const buttons = document.querySelectorAll('.filter-btn');
@@ -1558,6 +1619,15 @@
 
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLightbox();
+    });
+
+    attachHorizontalSwipe(lightbox, {
+      onPrev: () => {
+        if (currentAlbum.length > 1) showLightboxImage(currentIndex - 1);
+      },
+      onNext: () => {
+        if (currentAlbum.length > 1) showLightboxImage(currentIndex + 1);
+      }
     });
 
     document.addEventListener('keydown', (e) => {
