@@ -635,6 +635,13 @@
       transition: opacity 0.2s ease;
     }
 
+    .lightbox-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .lightbox-caption {
       text-align: center;
       color: #fff;
@@ -674,6 +681,39 @@
     .lightbox-close { top: 18px; right: 20px; }
     .lightbox-prev { left: 16px; top: 50%; transform: translateY(-50%); }
     .lightbox-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+    @media (max-width: 768px) and (orientation: portrait) {
+      .lightbox {
+        padding: 16px;
+      }
+
+      .lightbox-content {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .lightbox-content img {
+        max-height: 68vh;
+      }
+
+      .lightbox-bar {
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 4px;
+      }
+
+      .lightbox-caption {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .lightbox-prev,
+      .lightbox-next {
+        position: static;
+        transform: none;
+        flex-shrink: 0;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1269,15 +1309,17 @@
 
   <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Podgląd zdjęcia">
     <button class="lightbox-btn lightbox-close" id="lbClose" aria-label="Zamknij">&times;</button>
-    <button class="lightbox-btn lightbox-prev" id="lbPrev" aria-label="Poprzednie zdjęcie">&#8249;</button>
     <div class="lightbox-content">
       <img id="lbImg" src="" alt="" />
-      <div class="lightbox-caption">
-        <strong id="lbTitle"></strong>
-        <small id="lbDesc"></small>
+      <div class="lightbox-bar">
+        <button class="lightbox-btn lightbox-prev" id="lbPrev" aria-label="Poprzednie zdjęcie">&#8249;</button>
+        <div class="lightbox-caption">
+          <strong id="lbTitle"></strong>
+          <small id="lbDesc"></small>
+        </div>
+        <button class="lightbox-btn lightbox-next" id="lbNext" aria-label="Następne zdjęcie">&#8250;</button>
       </div>
     </div>
-    <button class="lightbox-btn lightbox-next" id="lbNext" aria-label="Następne zdjęcie">&#8250;</button>
   </div>
 
   <script>
@@ -1618,7 +1660,9 @@
     lbNext.addEventListener('click', () => showLightboxImage(currentIndex + 1));
 
     lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
+      if (e.target === lightbox || e.target.classList.contains('lightbox-content')) {
+        closeLightbox();
+      }
     });
 
     attachHorizontalSwipe(lightbox, {
