@@ -449,6 +449,12 @@ h3 {
   gap: 18px;
 }
 
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border);
