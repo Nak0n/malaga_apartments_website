@@ -3,6 +3,8 @@ const isEn = document.documentElement.lang.toLowerCase().startsWith('en');
 const UI_TEXT = isEn
   ? {
       defaultAlt: 'El Faro Apartment – Costa del Sol',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
       prevBanner: 'Previous banner photo',
       nextBanner: 'Next banner photo',
       photoLabel: (i) => `Photo ${i}`,
@@ -10,6 +12,8 @@ const UI_TEXT = isEn
     }
   : {
       defaultAlt: 'Apartament El Faro – Costa del Sol',
+      openMenu: 'Otwórz menu',
+      closeMenu: 'Zamknij menu',
       prevBanner: 'Poprzednie zdjęcie banera',
       nextBanner: 'Następne zdjęcie banera',
       photoLabel: (i) => `Zdjęcie ${i}`,
@@ -21,6 +25,42 @@ const UI_TEXT = isEn
         return `${n} zdjęć`;
       }
     };
+
+// Menu mobilne (hamburger)
+(function initMobileMenu() {
+  const header = document.querySelector('header');
+  const toggle = document.querySelector('.nav-toggle');
+  const menu = document.getElementById('navMenu');
+  if (!header || !toggle || !menu) return;
+
+  function setOpen(open) {
+    header.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? UI_TEXT.closeMenu : UI_TEXT.openMenu);
+  }
+
+  toggle.addEventListener('click', () => {
+    setOpen(!header.classList.contains('menu-open'));
+  });
+
+  menu.querySelectorAll('nav a').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (header.classList.contains('menu-open') && !header.contains(e.target)) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) setOpen(false);
+  });
+})();
 
 function attachHorizontalSwipe(element, { onPrev, onNext, onStart, onEnd }) {
   let startX = null;
