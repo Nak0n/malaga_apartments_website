@@ -87,6 +87,118 @@
       padding: 0 18px;
     }
 
+    /* Zdjęcie główne / pokaz slajdów na całą szerokość strony */
+    .top-banner {
+      position: relative;
+      width: 100%;
+      height: clamp(220px, 38vw, 500px);
+      overflow: hidden;
+      background: linear-gradient(135deg, #eef6f2 0%, #fff6e5 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .banner-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+      pointer-events: none;
+    }
+
+    .banner-slide.is-active {
+      opacity: 1;
+    }
+
+    .banner-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 28, 23, 0.35);
+      backdrop-filter: blur(4px);
+    }
+
+    .banner-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .banner-dot.is-active {
+      background: #fff;
+      transform: scale(1.2);
+    }
+
+    .banner-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(15, 28, 23, 0.38);
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s, background 0.2s;
+    }
+
+    .top-banner:hover .banner-nav {
+      opacity: 1;
+    }
+
+    .banner-nav:hover {
+      background: rgba(15, 28, 23, 0.65);
+    }
+
+    .banner-prev { left: 14px; }
+    .banner-next { right: 14px; }
+
+    .top-banner-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--green-dark);
+      border-bottom: 2px dashed #b8cec4;
+    }
+
+    .top-banner-placeholder span {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .top-banner-placeholder small {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
     /* Baner powitalny */
     .hero {
       margin: 22px auto 0;
@@ -285,10 +397,61 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .photo-slot.has-photo {
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      cursor: zoom-in;
+    }
+
+    .photo-slot.has-photo:hover {
+      transform: translateY(-2px);
+    }
+
+    .photo-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: linear-gradient(135deg, #eef6f2 0%, #fff6e5 100%);
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-slot.has-photo:hover img {
+      transform: scale(1.03);
+    }
+
+    .album-badge {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(22, 66, 54, 0.86);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+      display: none;
+    }
+
+    .photo-slot.has-photo .album-badge {
+      display: inline-block;
     }
 
     .photo-placeholder {
-      height: 185px;
+      width: 100%;
+      height: 100%;
       background: linear-gradient(135deg, #eef6f2 0%, #fff6e5 100%);
       display: flex;
       flex-direction: column;
@@ -371,14 +534,53 @@
       border: 1px solid rgba(22, 66, 54, 0.12);
     }
 
-    .map-placeholder {
+    .contact-item a {
+      color: var(--green-main);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .contact-item a:hover {
+      text-decoration: underline;
+    }
+
+    .map-wrap {
       margin-top: 18px;
       background: #fff;
-      border: 2px dashed #9ab8aa;
-      border-radius: 14px;
-      padding: 22px;
-      text-align: center;
+      border: 1px solid rgba(22, 66, 54, 0.14);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .map-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 360px;
+      border: 0;
+    }
+
+    .map-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .map-footer a {
       color: var(--green-dark);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .map-footer a:hover {
+      text-decoration: underline;
     }
 
     footer {
@@ -390,6 +592,81 @@
     }
 
     .hidden { display: none; }
+
+    /* Lightbox (podgląd pełnoekranowy) */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 28, 23, 0.92);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.hidden {
+      display: none;
+    }
+
+    .lightbox-content {
+      max-width: min(1040px, 92vw);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.2s ease;
+    }
+
+    .lightbox-caption {
+      text-align: center;
+      color: #fff;
+    }
+
+    .lightbox-caption strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .lightbox-caption small {
+      color: #cfd8d3;
+      font-size: 0.88rem;
+    }
+
+    .lightbox-btn {
+      position: fixed;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .lightbox-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .lightbox-close { top: 18px; right: 20px; }
+    .lightbox-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lightbox-next { right: 16px; top: 50%; transform: translateY(-50%); }
   </style>
 </head>
 <body>
@@ -409,7 +686,29 @@
     </div>
   </header>
 
-  <main id="top" class="container">
+  <!-- Górny baner: możesz podać kilka zdjęć po przecinku w data-photos, zmieniają się co data-interval ms -->
+  <div
+    class="top-banner"
+    id="top"
+    data-photos="
+      images/banner/banner-01.jpg,
+      images/banner/banner-02.jpg,
+      images/banner/banner-03.jpg,
+      images/banner/banner-04.jpg,
+      images/banner/banner-05.jpg,
+      images/banner/banner-06.jpg,
+      images/banner/banner-07.jpg
+    "
+    data-interval="5000"
+  >
+    <div class="top-banner-placeholder" id="bannerPlaceholder">
+      <span>🖼️</span>
+      <strong>Miejsce na Twoje poziome zdjęcia na całą szerokość strony</strong>
+      <small>Zapisz pliki w folderze <code>images/banner/</code> (np. <code>images/banner/banner-01.jpg</code>) i wpisz je po przecinku w <code>data-photos</code></small>
+    </div>
+  </div>
+
+  <main class="container">
     <!-- 1. Sekcja powitalna -->
     <section class="hero">
       <span class="badge">Calle Almez 1 · El Faro / Mijas Costa · Andaluzja</span>
@@ -507,14 +806,13 @@
       </div>
     </section>
 
-    <!-- 3. Galeria zdjęć (miejsca do uzupełnienia) -->
+    <!-- 3. Galeria zdjęć -->
     <section id="galeria">
       <div class="sec-head">
         <span class="sec-tag">02 · Galeria zdjęć</span>
         <h2>Zajrzyj do środka</h2>
         <p class="lead">
-          Wersja testowa z przygotowanymi slotami na zdjęcia. Docelowo możesz tu wstawić zdjęcia z podziałem na
-          kategorie i podglądem pełnoekranowym.
+          Kliknij wybrany album, aby obejrzeć wszystkie zdjęcia w podglądzie pełnoekranowym.
         </p>
       </div>
 
@@ -526,12 +824,34 @@
         <button class="filter-btn" data-filter="okolica">Osiedle i Okolica</button>
       </div>
 
+      <!-- Każdy kafelek to album: dopisuj kolejne zdjęcia tego albumu po przecinku w data-photos -->
       <div class="grid-3" id="galleryGrid">
-        <div class="photo-slot" data-cat="salon">
-          <div class="photo-placeholder">
-            <span>☀️</span>
-            <strong>Miejsce na zdjęcie: Salon i taras</strong>
-            <small>Wklej tu w przyszłości &lt;img src="..."&gt;</small>
+        <div
+          class="photo-slot"
+          data-cat="salon"
+          data-photos="
+            images/salon/salon-01.jpg | Przestronny salon,
+            images/salon/salon-02.jpg | Strefa wypoczynkowa i jadalnia,
+            images/salon/salon-03.jpg | Salon z wyjściem na taras,
+            images/salon/balkon-01.jpg | Duży taras z widokiem,
+            images/salon/balkon-02.jpg | Taras i strefa relaksu,
+            images/salon/balkon-03.jpg | Widok z tarasu,
+            images/salon/balkon-04.jpg | Taras
+          "
+        >
+          <div class="photo-media">
+            <img
+              src="images/thumbs/salon-01.jpg"
+              alt="Salon z wyjściem na taras"
+              loading="lazy"
+              decoding="async"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="photo-placeholder" style="display: none;">
+              <span>☀️</span>
+              <strong>Album: Salon i taras</strong>
+              <small>Zapisz okładkę jako <code>images/salon/salon-01.jpg</code> i dopisz kolejne zdjęcia w <code>data-photos</code></small>
+            </div>
           </div>
           <div class="photo-meta">
             <strong>Salon z wyjściem na taras</strong>
@@ -539,11 +859,31 @@
           </div>
         </div>
 
-        <div class="photo-slot" data-cat="sypialnie">
-          <div class="photo-placeholder">
-            <span>🛏️</span>
-            <strong>Miejsce na zdjęcie: Sypialnie i łazienki</strong>
-            <small>Master en-suite, sypialnia 2 oraz pokój z topperem</small>
+        <div
+          class="photo-slot"
+          data-cat="sypialnie"
+          data-photos="
+            images/sypialnie/sypialnia_1-01.jpg | Główna sypialnia (Master),
+            images/sypialnie/sypialnia_1-02.jpg | Główna sypialnia (Master),
+            images/sypialnie/sypialnia_2-01.jpg | Druga sypialnia,
+            images/sypialnie/sypialnia_2-02.jpg | Druga sypialnia,
+            images/sypialnie/sypialnia_3-01.jpg | Trzecia sypialnia,
+            images/sypialnie/sypialnia_3-02.jpg | Trzecia sypialnia
+          "
+        >
+          <div class="photo-media">
+            <img
+              src="images/thumbs/sypialnia_1-01.jpg"
+              alt="Sypialnie i łazienki"
+              loading="lazy"
+              decoding="async"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="photo-placeholder" style="display: none;">
+              <span>🛏️</span>
+              <strong>Album: Sypialnie i łazienki</strong>
+              <small>Zapisz okładkę jako <code>images/sypialnie/sypialnia_1-01.jpg</code> i dopisz kolejne zdjęcia w <code>data-photos</code></small>
+            </div>
           </div>
           <div class="photo-meta">
             <strong>Sypialnie (do 6 osób) i łazienki</strong>
@@ -551,11 +891,24 @@
           </div>
         </div>
 
-        <div class="photo-slot" data-cat="kuchnia">
-          <div class="photo-placeholder">
-            <span>🍋</span>
-            <strong>Miejsce na zdjęcie: Kuchnia</strong>
-            <small>Płyta indukcyjna, piekarnik, zmywarka, duża lodówka</small>
+        <div
+          class="photo-slot"
+          data-cat="kuchnia"
+          data-photos="images/kuchnia/kuchnia-01.jpg | W pełni wyposażona kuchnia"
+        >
+          <div class="photo-media">
+            <img
+              src="images/thumbs/kuchnia-01.jpg"
+              alt="Kuchnia i zaplecze z pralką"
+              loading="lazy"
+              decoding="async"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="photo-placeholder" style="display: none;">
+              <span>🍋</span>
+              <strong>Album: Kuchnia</strong>
+              <small>Zapisz okładkę jako <code>images/kuchnia/kuchnia-01.jpg</code> i dopisz kolejne zdjęcia w <code>data-photos</code></small>
+            </div>
           </div>
           <div class="photo-meta">
             <strong>Kuchnia i zaplecze z pralką</strong>
@@ -563,11 +916,33 @@
           </div>
         </div>
 
-        <div class="photo-slot" data-cat="okolica">
-          <div class="photo-placeholder">
-            <span>🌴</span>
-            <strong>Miejsce na zdjęcie: Baseny i padel</strong>
-            <small>2 baseny, brodzik, kort do padla, siłownia, plac zabaw</small>
+        <div
+          class="photo-slot"
+          data-cat="okolica"
+          data-photos="
+            images/okolica/basen-01.jpg | Basen na terenie osiedla,
+            images/okolica/basen-02.jpg | Basen i strefa leżaków,
+            images/okolica/basen-03.jpg | Strefa basenowa,
+            images/okolica/basen-04.jpg | Basen,
+            images/okolica/basen-05.jpg | Widok na basen,
+            images/okolica/padel-01.jpg | Osiedlowy kort do padla,
+            images/okolica/silownia-01.jpg | Siłownia dla mieszkańców,
+            images/okolica/okolica-01.jpg | Alejki, plac zabaw i ogród na osiedlu
+          "
+        >
+          <div class="photo-media">
+            <img
+              src="images/thumbs/basen-01.jpg"
+              alt="Baseny i kort do padla na osiedlu"
+              loading="lazy"
+              decoding="async"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="photo-placeholder" style="display: none;">
+              <span>🌴</span>
+              <strong>Album: Baseny i padel</strong>
+              <small>Zapisz okładkę jako <code>images/okolica/basen-01.jpg</code> i dopisz kolejne zdjęcia w <code>data-photos</code></small>
+            </div>
           </div>
           <div class="photo-meta">
             <strong>Strefa rekreacji na osiedlu</strong>
@@ -575,11 +950,30 @@
           </div>
         </div>
 
-        <div class="photo-slot" data-cat="okolica">
-          <div class="photo-placeholder">
-            <span>🏖️</span>
-            <strong>Miejsce na zdjęcie: Plaże i okolica</strong>
-            <small>Playa de El Charcón, Playa del Faro, La Cala</small>
+        <div
+          class="photo-slot"
+          data-cat="okolica"
+          data-photos="
+            images/okolica/plaza-01.jpg | Najbliższe plaże Costa del Sol,
+            images/okolica/plaza-02.jpg | Wybrzeże w okolicy El Faro,
+            images/okolica/plaza-03.jpg | Plaża i morze,
+            images/okolica/plaza-04.jpg | Panorama wybrzeża,
+            images/okolica/okolica-02.jpg | Zejście w stronę morza
+          "
+        >
+          <div class="photo-media">
+            <img
+              src="images/thumbs/plaza-01.jpg"
+              alt="Wybrzeże Costa del Sol i najbliższe plaże"
+              loading="lazy"
+              decoding="async"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="photo-placeholder" style="display: none;">
+              <span>🏖️</span>
+              <strong>Album: Plaże i okolica</strong>
+              <small>Zapisz okładkę jako <code>images/okolica/plaza-01.jpg</code> i dopisz kolejne zdjęcia w <code>data-photos</code></small>
+            </div>
           </div>
           <div class="photo-meta">
             <strong>Wybrzeże Costa del Sol</strong>
@@ -587,11 +981,28 @@
           </div>
         </div>
 
-        <div class="photo-slot" data-cat="okolica">
-          <div class="photo-placeholder">
-            <span>⛳</span>
-            <strong>Miejsce na zdjęcie: Golf i góry</strong>
-            <small>Pola golfowe i białe miasteczka Andaluzji</small>
+        <div
+          class="photo-slot"
+          data-cat="okolica"
+          data-photos="
+            images/okolica/golf-01.jpg | Pole golfowe w okolicy,
+            images/okolica/golf-02.jpg | Zieleń Costa del Golf,
+            images/okolica/golf-03.jpg | Widok na pole golfowe
+          "
+        >
+          <div class="photo-media">
+            <img
+              src="images/thumbs/golf-01.jpg"
+              alt="Costa del Golf i Andaluzja"
+              loading="lazy"
+              decoding="async"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="photo-placeholder" style="display: none;">
+              <span>⛳</span>
+              <strong>Album: Golf i góry</strong>
+              <small>Zapisz okładkę jako <code>images/okolica/golf-01.jpg</code> i dopisz kolejne zdjęcia w <code>data-photos</code></small>
+            </div>
           </div>
           <div class="photo-meta">
             <strong>Costa del Golf i Andaluzja</strong>
@@ -806,11 +1217,15 @@
         <div class="contact-details">
           <div class="contact-item">
             <strong>Telefon / WhatsApp</strong>
-            <div>[Twój numer]</div>
+            <div>
+              <a href="tel:+48605738880">+48 605 738 880</a>
+              ·
+              <a href="https://wa.me/48605738880" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+            </div>
           </div>
           <div class="contact-item">
             <strong>E-mail</strong>
-            <div>[Twój adres]</div>
+            <div><a href="mailto:przemek.nakonieczny@gmail.com">przemek.nakonieczny@gmail.com</a></div>
           </div>
           <div class="contact-item">
             <strong>Adres</strong>
@@ -818,21 +1233,192 @@
           </div>
         </div>
 
-        <div class="map-placeholder">
-          <strong>📍 Miejsce na interaktywną mapę Google</strong>
-          <p style="margin-top:6px; font-size:0.9rem; color:var(--text-muted);">
-            Calle Almez 1, 29649 El Faro / Mijas Costa – tutaj możesz wkleić kod <code>&lt;iframe&gt;</code> z Google Maps.
-          </p>
+        <div class="map-wrap">
+          <iframe
+            title="Mapa lokalizacji apartamentu – Calle Almez 1, El Faro / Mijas Costa"
+            src="https://maps.google.com/maps?q=Calle+Almez+1,+29649+El+Faro,+Mijas+Costa,+Spain&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+          <div class="map-footer">
+            <span>📍 Calle Almez 1, 29649 El Faro / Mijas Costa</span>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Calle+Almez+1,+29649+El+Faro,+Mijas+Costa,+Spain"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Otwórz w Google Maps / Wyznacz trasę ↗
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    Apartament El Faro / Mijas Costa · Costa del Sol · Strona testowa
+    Apartament El Faro / Mijas Costa · Costa del Sol
   </footer>
 
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Podgląd zdjęcia">
+    <button class="lightbox-btn lightbox-close" id="lbClose" aria-label="Zamknij">&times;</button>
+    <button class="lightbox-btn lightbox-prev" id="lbPrev" aria-label="Poprzednie zdjęcie">&#8249;</button>
+    <div class="lightbox-content">
+      <img id="lbImg" src="" alt="" />
+      <div class="lightbox-caption">
+        <strong id="lbTitle"></strong>
+        <small id="lbDesc"></small>
+      </div>
+    </div>
+    <button class="lightbox-btn lightbox-next" id="lbNext" aria-label="Następne zdjęcie">&#8250;</button>
+  </div>
+
   <script>
+    // Górny baner: automatyczny pokaz slajdów (płynne przenikanie co data-interval ms)
+    (function initTopBanner() {
+      const banner = document.getElementById('top');
+      const placeholder = document.getElementById('bannerPlaceholder');
+      if (!banner) return;
+
+      const intervalMs = Math.max(1500, Number(banner.dataset.interval) || 5000);
+      const rawPhotos = (banner.dataset.photos || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      if (!rawPhotos.length) return;
+
+      const slidesByOrder = new Array(rawPhotos.length).fill(null);
+      let loadedSlides = [];
+      let currentSlide = 0;
+      let timerId = null;
+      let dotsWrap = null;
+      let prevBtn = null;
+      let nextBtn = null;
+
+      function goToSlide(index) {
+        if (!loadedSlides.length) return;
+        currentSlide = (index + loadedSlides.length) % loadedSlides.length;
+        loadedSlides.forEach((img, i) => {
+          img.classList.toggle('is-active', i === currentSlide);
+        });
+        if (dotsWrap) {
+          Array.from(dotsWrap.children).forEach((dot, i) => {
+            dot.classList.toggle('is-active', i === currentSlide);
+          });
+        }
+      }
+
+      function startAutoplay() {
+        stopAutoplay();
+        if (loadedSlides.length > 1) {
+          timerId = setInterval(() => {
+            if (!document.hidden) {
+              goToSlide(currentSlide + 1);
+            }
+          }, intervalMs);
+        }
+      }
+
+      function stopAutoplay() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function syncControls() {
+        loadedSlides = slidesByOrder.filter(Boolean);
+        if (!loadedSlides.length) return;
+
+        if (loadedSlides.length === 1) {
+          goToSlide(0);
+          return;
+        }
+
+        if (!dotsWrap) {
+          dotsWrap = document.createElement('div');
+          dotsWrap.className = 'banner-dots';
+          banner.appendChild(dotsWrap);
+
+          prevBtn = document.createElement('button');
+          prevBtn.className = 'banner-nav banner-prev';
+          prevBtn.setAttribute('aria-label', 'Poprzednie zdjęcie banera');
+          prevBtn.innerHTML = '&#8249;';
+          prevBtn.addEventListener('click', () => {
+            goToSlide(currentSlide - 1);
+            startAutoplay();
+          });
+
+          nextBtn = document.createElement('button');
+          nextBtn.className = 'banner-nav banner-next';
+          nextBtn.setAttribute('aria-label', 'Następne zdjęcie banera');
+          nextBtn.innerHTML = '&#8250;';
+          nextBtn.addEventListener('click', () => {
+            goToSlide(currentSlide + 1);
+            startAutoplay();
+          });
+
+          banner.appendChild(prevBtn);
+          banner.appendChild(nextBtn);
+        }
+
+        dotsWrap.innerHTML = '';
+        loadedSlides.forEach((_, idx) => {
+          const dot = document.createElement('button');
+          dot.className = 'banner-dot' + (idx === currentSlide ? ' is-active' : '');
+          dot.setAttribute('aria-label', `Zdjęcie ${idx + 1}`);
+          dot.addEventListener('click', () => {
+            goToSlide(idx);
+            startAutoplay();
+          });
+          dotsWrap.appendChild(dot);
+        });
+
+        goToSlide(currentSlide);
+        startAutoplay();
+      }
+
+      let restLoaded = false;
+
+      function loadSlide(entry, idx) {
+        const [src, altText] = entry.split('|').map((p) => p.trim());
+        const img = document.createElement('img');
+        img.className = 'banner-slide';
+        img.alt = altText || 'Apartament El Faro – Costa del Sol';
+        img.decoding = 'async';
+        if (idx === 0) img.fetchPriority = 'high';
+
+        img.addEventListener('load', () => {
+          if (img.naturalWidth <= 0) return;
+          if (placeholder) placeholder.style.display = 'none';
+          banner.insertBefore(img, banner.firstChild);
+          slidesByOrder[idx] = img;
+          syncControls();
+          if (idx === 0) loadRemainingSlides();
+        });
+
+        img.addEventListener('error', () => {
+          img.remove();
+          if (idx === 0) loadRemainingSlides();
+        });
+
+        img.src = src;
+      }
+
+      function loadRemainingSlides() {
+        if (restLoaded) return;
+        restLoaded = true;
+        rawPhotos.slice(1).forEach((entry, offset) => loadSlide(entry, offset + 1));
+      }
+
+      loadSlide(rawPhotos[0], 0);
+      setTimeout(loadRemainingSlides, 400);
+
+      banner.addEventListener('mouseenter', stopAutoplay);
+      banner.addEventListener('mouseleave', startAutoplay);
+    })();
+
     const buttons = document.querySelectorAll('.filter-btn');
     const slots = document.querySelectorAll('.photo-slot');
 
@@ -850,6 +1436,132 @@
           }
         });
       });
+    });
+
+    // Obsługa albumów w galerii i lightboxa
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbDesc = document.getElementById('lbDesc');
+    const lbClose = document.getElementById('lbClose');
+    const lbPrev = document.getElementById('lbPrev');
+    const lbNext = document.getElementById('lbNext');
+    let currentAlbum = [];
+    let currentTitle = '';
+    let currentDefaultDesc = '';
+    let currentIndex = 0;
+
+    function formatPhotoCount(count) {
+      if (count === 1) return '1 zdjęcie';
+      if (count % 10 >= 2 && count % 10 <= 4 && (count % 100 < 12 || count % 100 > 14)) {
+        return `${count} zdjęcia`;
+      }
+      return `${count} zdjęć`;
+    }
+
+    function parseAlbumPhotos(slot) {
+      const raw = slot.dataset.photos;
+      if (raw && raw.trim()) {
+        return raw
+          .split(',')
+          .map((entry) => entry.trim())
+          .filter(Boolean)
+          .map((entry) => {
+            const [src, caption] = entry.split('|').map((part) => part.trim());
+            return { src, caption: caption || '' };
+          });
+      }
+      const cover = slot.querySelector('img');
+      return cover ? [{ src: cover.getAttribute('src'), caption: '' }] : [];
+    }
+
+    lbImg.addEventListener('load', () => {
+      lbImg.style.opacity = '1';
+    });
+
+    function showLightboxImage(index) {
+      if (!currentAlbum.length) return;
+      currentIndex = (index + currentAlbum.length) % currentAlbum.length;
+      const item = currentAlbum[currentIndex];
+      const desc = item.caption || currentDefaultDesc;
+
+      lbImg.style.opacity = '0.35';
+      lbImg.src = item.src;
+      if (lbImg.complete && lbImg.naturalWidth > 0) {
+        lbImg.style.opacity = '1';
+      }
+      lbImg.alt = item.caption || currentTitle;
+      lbTitle.textContent = currentTitle;
+      lbDesc.textContent =
+        currentAlbum.length > 1
+          ? `${desc ? desc + ' · ' : ''}${currentIndex + 1} / ${currentAlbum.length}`
+          : desc;
+      lbPrev.style.display = currentAlbum.length > 1 ? 'flex' : 'none';
+      lbNext.style.display = currentAlbum.length > 1 ? 'flex' : 'none';
+    }
+
+    function openAlbumLightbox(slot) {
+      const photos = parseAlbumPhotos(slot);
+      if (!photos.length) return;
+      currentAlbum = photos;
+      currentTitle = slot.querySelector('.photo-meta strong')?.textContent || '';
+      currentDefaultDesc = slot.querySelector('.photo-meta small')?.textContent || '';
+      showLightboxImage(0);
+      lightbox.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    slots.forEach((slot) => {
+      const img = slot.querySelector('img');
+      const media = slot.querySelector('.photo-media');
+      const photos = parseAlbumPhotos(slot);
+
+      if (media && photos.length > 1) {
+        const badge = document.createElement('span');
+        badge.className = 'album-badge';
+        badge.textContent = `📷 ${formatPhotoCount(photos.length)}`;
+        media.appendChild(badge);
+      }
+
+      if (!img) return;
+
+      const markLoaded = () => {
+        if (img.naturalWidth > 0) {
+          slot.classList.add('has-photo');
+        }
+      };
+
+      if (img.complete) {
+        markLoaded();
+      } else {
+        img.addEventListener('load', markLoaded);
+      }
+
+      slot.addEventListener('click', () => {
+        if (slot.classList.contains('has-photo')) {
+          openAlbumLightbox(slot);
+        }
+      });
+    });
+
+    lbClose.addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click', () => showLightboxImage(currentIndex - 1));
+    lbNext.addEventListener('click', () => showLightboxImage(currentIndex + 1));
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showLightboxImage(currentIndex - 1);
+      if (e.key === 'ArrowRight') showLightboxImage(currentIndex + 1);
     });
   </script>
 </body>
