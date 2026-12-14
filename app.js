@@ -26,6 +26,22 @@ const UI_TEXT = isEn
       }
     };
 
+// Czyste adresy URL: na serwerze linki prowadzą do folderów ("/", "/en/"),
+// a lokalnie (file://) dopisujemy "index.html", bo bez serwera folder nie otwiera strony.
+(function initCleanUrls() {
+  if (window.location.protocol === 'file:') {
+    document.querySelectorAll('.lang-switch a[href$="/"]').forEach((link) => {
+      link.setAttribute('href', link.getAttribute('href') + 'index.html');
+    });
+    return;
+  }
+
+  if (/\/index\.html$/i.test(window.location.pathname)) {
+    const cleanPath = window.location.pathname.replace(/index\.html$/i, '');
+    history.replaceState(null, '', cleanPath + window.location.search + window.location.hash);
+  }
+})();
+
 // Menu mobilne (hamburger)
 (function initMobileMenu() {
   const header = document.querySelector('header');
