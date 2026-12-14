@@ -530,6 +530,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
+      align-items: start;
     }
 
     .contact-item {
@@ -543,6 +544,14 @@
       color: var(--green-main);
       font-weight: 600;
       text-decoration: none;
+    }
+
+    .contact-phones {
+      display: grid;
+      grid-template-columns: max-content max-content;
+      gap: 3px 8px;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
     }
 
     .contact-item a:hover {
@@ -1264,10 +1273,11 @@
         <div class="contact-details">
           <div class="contact-item">
             <strong>Telefon / WhatsApp</strong>
-            <div>
+            <div class="contact-phones">
               <a href="tel:+48605738880">+48 605 738 880</a>
-              ·
-              <a href="https://wa.me/48605738880" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+              <span>· <a href="https://wa.me/48605738880" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></span>
+              <a href="tel:+48601130872">+48 601 130 872</a>
+              <span>· <a href="https://wa.me/48601130872" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></span>
             </div>
           </div>
           <div class="contact-item">
